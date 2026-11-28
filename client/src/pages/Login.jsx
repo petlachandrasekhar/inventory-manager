@@ -3,8 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../context/authContext'
 import LiveStatus from '../components/LiveStatus'
-
-const getApiError = (error) => error.response?.data?.message || 'Unable to log in. Please try again.'
+import { getApiErrorMessage } from '../services/apiError'
 
 export default function Login() {
   const { login } = useAuth()
@@ -28,7 +27,7 @@ export default function Login() {
       await login(form)
       navigate(location.state?.from?.pathname || '/dashboard', { replace: true })
     } catch (requestError) {
-      setError(getApiError(requestError))
+      setError(getApiErrorMessage(requestError, 'Unable to log in. Please try again.'))
     } finally {
       setSubmitting(false)
     }

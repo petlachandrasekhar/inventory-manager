@@ -29,18 +29,25 @@ app.use(notFound)
 app.use(errorHandler)
 
 const startServer = async () => {
-  if (process.env.MONGO_URI) {
-    try {
-      await mongoose.connect(process.env.MONGO_URI)
-      console.log('Connected to MongoDB')
-      await seedDemoData()
-    } catch (error) {
-      console.error(`MongoDB connection failed: ${error.message}`)
-      process.exitCode = 1
-      return
-    }
-  } else {
-    console.warn('MONGO_URI is not set; starting in API-only mode')
+  const requiredEnvironmentVariables = ['MONGO_URI', 'JWT_SECRET']
+  const missingEnvironmentVariables = requiredEnvironmentVariables.filter(
+    (name) => !process.env[name]?.trim(),
+  )
+
+  if (missingEnvironmentVariables.length > 0) {
+    console.error(`Missing required environment variables: ${missingEnvironmentVariables.join(', ')}`)
+    process.exitCode = 1
+    return
+  }
+
+  try {
+    await mongoose.connect(process.env.MONGO_URI)
+    console.log('Connected to MongoDB')
+    await seedDemoData()
+  } catch (error) {
+    console.error(`MongoDB connection failed: ${error.message}`)
+    process.exitCode = 1
+    return
   }
 
   app.listen(port, () => {

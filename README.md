@@ -105,8 +105,10 @@ Alternatively, create a Web Service and use these settings:
 - Start Command: `npm start`
 
 Set `MONGO_URI` to your MongoDB Atlas connection string and `JWT_SECRET` to a
-long, random secret in the Render service's environment. Render supplies `PORT`
-automatically. After deployment, verify `https://<service-name>.onrender.com/api/health`.
+long, random secret in the Render service's environment. Both are required for
+the API to start; make sure your Atlas network access allows the Render service.
+Render supplies `PORT` automatically. After deployment, verify
+`https://<service-name>.onrender.com/api/health`.
 
 Deploy the frontend separately to Vercel or Netlify, setting `VITE_API_URL` to
 `https://<service-name>.onrender.com/api` for its production build.

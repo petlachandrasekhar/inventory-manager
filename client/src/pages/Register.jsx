@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../context/authContext'
 import LiveStatus from '../components/LiveStatus'
-
-const getApiError = (error) => error.response?.data?.message || 'Unable to create your account. Please try again.'
+import { getApiErrorMessage } from '../services/apiError'
 
 export default function Register() {
   const { register } = useAuth()
@@ -32,7 +31,7 @@ export default function Register() {
       await register(form)
       navigate('/dashboard', { replace: true })
     } catch (requestError) {
-      setError(getApiError(requestError))
+      setError(getApiErrorMessage(requestError, 'Unable to create your account. Please try again.'))
     } finally {
       setSubmitting(false)
     }

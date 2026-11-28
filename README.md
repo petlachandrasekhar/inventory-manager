@@ -74,7 +74,7 @@ $env:NODE_ENV="production"
 npm start
 ```
 
-CORS accepts requests only from the origin configured in `CLIENT_URL`. The client API base URL comes from `VITE_API_URL`; it does not contain a deployment URL in source code.
+The backend uses Express CORS middleware for browser requests. The client API base URL comes from `VITE_API_URL`; it does not contain a deployment URL in source code.
 
 ## API overview
 
@@ -96,10 +96,17 @@ Protected endpoints require `Authorization: Bearer <token>`.
 
 ## Deployment options
 
-These are suggested hosting choices and are not configured by this repository:
+The root `render.yaml` configures the backend as a Render web service. To deploy it,
+push this repository to GitHub and create a Blueprint in Render from that repository.
+Alternatively, create a Web Service and use these settings:
 
-- Backend: Render or Railway
-- Frontend: Vercel or Netlify
-- Database: MongoDB Atlas
+- Root Directory: `server`
+- Build Command: `npm ci`
+- Start Command: `npm start`
 
-Set the deployed frontend URL as the backend `CLIENT_URL`, and set the deployed API URL as the frontend `VITE_API_URL` during the frontend build.
+Set `MONGO_URI` to your MongoDB Atlas connection string and `JWT_SECRET` to a
+long, random secret in the Render service's environment. Render supplies `PORT`
+automatically. After deployment, verify `https://<service-name>.onrender.com/api/health`.
+
+Deploy the frontend separately to Vercel or Netlify, setting `VITE_API_URL` to
+`https://<service-name>.onrender.com/api` for its production build.

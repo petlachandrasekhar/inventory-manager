@@ -110,5 +110,6 @@ the API to start; make sure your Atlas network access allows the Render service.
 Render supplies `PORT` automatically. After deployment, verify
 `https://<service-name>.onrender.com/api/health`.
 
-Deploy the frontend separately to Vercel or Netlify, setting `VITE_API_URL` to
-`https://<service-name>.onrender.com/api` for its production build.
+The production frontend uses the Render API URL configured in
+`client/src/services/api.js`. For local development, `client/.env` can set
+`VITE_API_URL` (for example, `http://localhost:5000/api`).
